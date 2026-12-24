@@ -11,6 +11,7 @@ jobs:
         with: { gradle-version: '8.7' }
       - run: |
           unzip -o jogo.zip -d jogo
+          echo "dependencies { implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') }" >> jogo/app/build.gradle
           mkdir -p jogo/app/src/main/assets
           curl -fL -o jogo/app/src/main/assets/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
           cd jogo && gradle assembleDebug --no-daemon
